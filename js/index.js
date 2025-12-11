@@ -23,7 +23,10 @@ window.onload = function () {
         if (typeof config === 'undefined') return;
 
         const navLeft = document.querySelector('.nav-left');
-        if (navLeft && config.sitio) navLeft.innerHTML = config.sitio[0] + '<span>' + config.sitio[1] + '</span> ' + config.sitio[2];
+        if (navLeft && config.sitio) {
+            navLeft.innerHTML = config.sitio[0] + '<span>' + config.sitio[1] + '</span> ' + config.sitio[2];
+            document.title = config.sitio[0] + config.sitio[1] + " " + config.sitio[2];
+        }
 
         const navUser = document.querySelector('.nav-user');
         if (navUser && config.saludo) {
@@ -102,12 +105,12 @@ window.onload = function () {
 
             function renderGrid(lista) {
                 grid.innerHTML = '';
-                
+
                 if (lista.length === 0) {
                     const query = inputNombre ? inputNombre.value : '';
-                    grid.innerHTML = '<div style="text-align:center; padding:50px; color: #889; font-size: 1.2em;">' + 
-                                     (config.no_encontrado || 'No encontrado') + ' ' + query + 
-                                     '</div>';
+                    grid.innerHTML = '<div style="text-align:center; padding:50px; color: #889; font-size: 1.2em;">' +
+                        (config.no_encontrado || 'No encontrado') + ' ' + query +
+                        '</div>';
                 } else {
                     lista.forEach(function (p) {
                         const li = document.createElement('li');
@@ -122,10 +125,10 @@ window.onload = function () {
                 renderGrid(perfiles);
 
                 if (inputNombre) {
-                    inputNombre.addEventListener('keyup', function() {
+                    inputNombre.addEventListener('keyup', function () {
                         console.log("Prueba 3 Evento:", this);
                         const texto = inputNombre.value.toLowerCase();
-                        const filtrados = perfiles.filter(function(p) {
+                        const filtrados = perfiles.filter(function (p) {
                             return p.nombre.toLowerCase().includes(texto);
                         });
                         renderGrid(filtrados);
@@ -133,7 +136,7 @@ window.onload = function () {
                 }
 
                 if (searchForm) {
-                    searchForm.addEventListener('submit', function(e) {
+                    searchForm.addEventListener('submit', function (e) {
                         e.preventDefault();
                     });
                 }
